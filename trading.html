@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Trading | Sistems Bot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* === ESTILO BASE (MISMO QUE PRODUCTOS) === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #051c22, #020b10);
+  color: #e6ffff;
+}
+
+/* === MENÚ SUPERIOR === */
+.top-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+  background: rgba(2, 20, 25, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,255,255,0.15);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 12px rgba(0,255,255,0.6);
+}
+
+.menu-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #aefcff;
+  font-weight: 500;
+  position: relative;
+}
+
+.menu-links a:hover {
+  color: #00ffff;
+}
+
+.menu-links a.active {
+  color: #00ffff;
+}
+
+.menu-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #00ffff, #00ff9c);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+/* === CONTENIDO === */
+.page {
+  padding-top: 110px;
+  text-align: center;
+}
+
+.page h1 {
+  font-size: 40px;
+  color: #00ffff;
+  text-shadow: 0 0 20px rgba(0,255,255,0.6);
+  margin-bottom: 20px;
+}
+
+.page p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* === TARJETA INFO === */
+.info-box {
+  margin: 60px auto;
+  max-width: 800px;
+  padding: 40px;
+  background: rgba(0,255,255,0.06);
+  border-radius: 18px;
+  border: 1px solid rgba(0,255,255,0.15);
+  box-shadow: 0 0 30px rgba(0,255,255,0.12);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .menu-links a {
+    margin-left: 12px;
+    font-size: 14px;
+  }
+
+  .page h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ (IDÉNTICO AL DE PRODUCTOS) -->
+<header class="top-nav">
+  <div class="logo">SISTEMS BOT</div>
+  <nav class="menu-links">
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="trading.html" class="active">Trading</a>
+  </nav>
+</header>
+
+<!-- CONTENIDO -->
+<main class="page">
+  <h1>📘 Trading & Educación</h1>
+
+  <div class="info-box">
+    <p>
+      En esta sección iremos incorporando contenido educativo profesional
+      sobre trading, automatización, bots, gestión del riesgo y estrategias
+      utilizadas por nuestros sistemas.
+    </p>
+
+    <p style="margin-top:25px; opacity:0.6;">
+      🚧 Contenido en desarrollo
+    </p>
+  </div>
+</main>
+
+</body>
+
+<!-- 🌍 GOOGLE TRANSLATE IA GLOBAL -->
+<div id="google_translate_element"></div>
+
+<style>
+/* Caja del traductor */
+#google_translate_element{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:999999;
+  background:rgba(5,15,25,0.9);
+  border:1px solid rgba(0,255,255,0.35);
+  border-radius:10px;
+  padding:6px 10px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 20px rgba(0,255,255,0.25);
+}
+
+/* Ocultar textos feos de Google */
+.goog-logo-link,
+.goog-te-gadget span{
+  display:none !important;
+}
+
+.goog-te-gadget{
+  color:#00ffff !important;
+  font-family:inherit;
+}
+
+/* Select */
+.goog-te-combo{
+  background:#000;
+  color:#00ffff;
+  border:1px solid #00ffff;
+  border-radius:6px;
+  padding:4px 6px;
+  cursor:pointer;
+}
+
+/* Quitar barra superior Google */
+body{
+  top:0 !important;
+}
+.goog-te-banner-frame{
+  display:none !important;
+}
+</style>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'es',
+    includedLanguages: 'es,en',
+    layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+  }, 'google_translate_element');
+}
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- 🌍 FIN GOOGLE TRANSLATE IA -->
+
+
+<nav class="fixed-menu">
+  <div class="menu-logo">SISTEMS BOT</div>
+
+  <!-- LINKS DESKTOP -->
+  <div class="menu-links">
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="trading.html">Trading</a>
+  </div>
+
+  <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- MENÚ MÓVIL -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Productos</a>
+  <a href="trading.html">Trading</a>
+</div>
+
+<style>
+/* ===== MENÚ BASE (TU DISEÑO) ===== */
+.fixed-menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 30px;
+  background:rgba(5,15,25,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,255,255,0.25);
+  box-shadow:0 0 25px rgba(0,255,255,0.25);
+}
+
+.menu-logo{
+  color:#00ffff;
+  font-weight:bold;
+  font-size:20px;
+  text-shadow:0 0 12px #00ffff;
+}
+
+.menu-links a{
+  margin-left:20px;
+  color:#bff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.menu-links a:hover{
+  color:#00ffff;
+  text-shadow:0 0 10px #00ffff;
+}
+
+/* ===== HAMBURGUESA ===== */
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.menu-toggle span{
+  width:26px;
+  height:2px;
+  background:#00ffff;
+  margin:4px 0;
+  transition:0.4s;
+  box-shadow:0 0 6px #00ffff;
+}
+
+/* ANIMACIÓN ☰ → ✖ */
+.menu-toggle.active span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.menu-toggle.active span:nth-child(2){
+  opacity:0;
+}
+.menu-toggle.active span:nth-child(3){
+  transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ===== MENÚ MÓVIL ===== */
+.mobile-menu{
+  position:fixed;
+  top:64px;
+  left:0;
+  width:100%;
+  background:rgba(5,15,25,0.97);
+  backdrop-filter:blur(16px);
+  display:none;
+  flex-direction:column;
+  z-index:9998;
+  border-bottom:1px solid rgba(0,255,255,0.25);
+}
+
+.mobile-menu a{
+  padding:18px;
+  text-align:center;
+  color:#bff;
+  text-decoration:none;
+  font-size:18px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.mobile-menu a:hover{
+  color:#00ffff;
+  background:rgba(0,255,255,0.08);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+  .menu-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:flex;
+  }
+  .mobile-menu.show{
+    display:flex;
+  }
+}
+</style>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+toggle.addEventListener("click", () => {
+  toggle.classList.toggle("active");
+  mobileMenu.classList.toggle("show");
+});
+</script>
+
+<!-- ESPACIO PARA QUE NO TAPE CONTENIDO -->
+<div style="height:80px"></div>
+
+
+</html>
+

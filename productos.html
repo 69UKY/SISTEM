@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos | SISTEMS BOT</title>
+
+<style>
+/* ====== BASE ====== */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:radial-gradient(circle at top,#08121f,#030712);
+  color:#dffcff;
+}
+
+/* ====== NAV ====== */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background:rgba(3,7,18,.85);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+
+nav strong{
+  color:#00f6ff;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:#9ffcff;
+  text-decoration:none;
+  margin-left:1rem;
+  font-weight:600;
+}
+
+nav a[aria-current="page"]{
+  color:#00f6ff;
+}
+
+/* ====== MAIN ====== */
+main{
+  padding:7rem 1.5rem 4rem;
+  max-width:1200px;
+  margin:auto;
+}
+
+h1{
+  text-align:center;
+  color:#00f6ff;
+  margin-bottom:3rem;
+}
+
+/* ====== CARDS ====== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2rem;
+}
+
+.card{
+  background:rgba(8,18,31,.7);
+  border:1px solid rgba(0,246,255,.25);
+  border-radius:20px;
+  padding:2rem;
+  box-shadow:0 0 30px rgba(0,246,255,.15);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 45px rgba(0,246,255,.35);
+}
+
+.card h2{
+  color:#00f6ff;
+}
+
+.card p{
+  line-height:1.6;
+}
+
+.card button{
+  margin-top:1.5rem;
+  width:100%;
+  padding:.9rem;
+  background:linear-gradient(135deg,#00f6ff,#00ffa2);
+  border:none;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ====== MODAL ====== */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.75);
+  z-index:20;
+}
+
+.modal-content{
+  background:#050c18;
+  padding:2rem;
+  border-radius:20px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  border:1px solid rgba(0,246,255,.3);
+  box-shadow:0 0 40px rgba(0,246,255,.35);
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:1.2rem;
+}
+
+.pay{
+  display:block;
+  margin:1rem 0;
+  padding:.9rem;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.stripe{background:#635bff;color:white}
+.paypal{background:#009cde;color:white}
+.crypto{background:#00f6ff;color:#001}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <strong>SISTEMS BOT</strong>
+  <div>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html" aria-current="page">Productos</a>
+    <a href="trading.html">Trading</a>
+  </div>
+</nav>
+
+<main>
+<h1>Nuestros Bots de Trading</h1>
+
+<!-- ===== CONTADOR NAVIDAD PRO MAX ===== -->
+<section class="countdown-wrap">
+
+  <div class="countdown-card" id="snowCard">
+
+    <div class="snow-layer" id="snowLayer"></div>
+    <div class="snow-floor" id="snowFloor"></div>
+
+    <h2 class="snow-text">🎄 Oferta Especial Navidad</h2>
+    <p class="sub snow-text">💸 PRECIOS ÚNICOS 💸</p>
+    <p class="urg snow-text">⏳ Date prisa, termina pronto ⌛</p>
+
+    <div class="timer" id="timer">
+      <div class="box snow-text ice"><span id="d">00</span><small>DÍAS</small></div>
+      <div class="box snow-text ice"><span id="h">00</span><small>HORAS</small></div>
+      <div class="box snow-text ice"><span id="m">00</span><small>MIN</small></div>
+      <div class="box snow-text ice"><span id="s">00</span><small>SEG</small></div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* CONTENEDOR */
+.countdown-wrap{
+  max-width:1000px;
+  margin:120px auto;
+  padding:20px;
+}
+
+/* TARJETA */
+.countdown-card{
+  position:relative;
+  padding:50px 30px 80px;
+  border-radius:26px;
+  background:#050f19;
+  border:1px solid rgba(0,255,255,0.35);
+  box-shadow:0 0 35px rgba(0,255,255,0.35),
+             inset 0 0 25px rgba(255,255,255,0.06);
+  text-align:center;
+  overflow:hidden;
+}
+
+/* REFLEJO CRISTAL */
+.countdown-card::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-30%;
+  width:70%;
+  height:200%;
+  background:linear-gradient(120deg,rgba(255,255,255,.18),transparent);
+  transform:rotate(20deg);
+}
+
+/* TEXTO */
+.countdown-card h2{
+  color:#00ffff;
+  font-size:32px;
+  text-shadow:0 0 15px #00ffff;
+}
+.sub,.urg{ color:#bff; margin-top:8px; }
+
+/* CONTADOR */
+.timer{
+  margin-top:35px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+  gap:22px;
+}
+.box{
+  background:#071c2b;
+  border:1px solid rgba(0,255,255,0.35);
+  border-radius:16px;
+  padding:18px 10px;
+  box-shadow:0 0 22px rgba(0,255,255,0.25);
+  transition:box-shadow .3s;
+}
+.box span{
+  font-size:36px;
+  font-weight:bold;
+  color:#00ffff;
+  text-shadow:0 0 12px #00ffff;
+}
+.box small{ font-size:12px; color:#bff; }
+
+/* HIELO PROGRESIVO */
+.ice{
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.15),
+    0 0 22px rgba(0,255,255,0.25);
+}
+.ice.freeze{
+  box-shadow:
+    inset 0 0 18px rgba(255,255,255,0.35),
+    0 0 30px rgba(180,240,255,0.7);
+}
+
+/* NIEVE */
+.snow-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+.snowflake{
+  position:absolute;
+  top:-20px;
+  width:9px;
+  height:9px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 10px white;
+  animation:fall linear;
+}
+
+/* VIENTO LATERAL */
+@keyframes fall{
+  from{ top:-20px; transform:translateX(0); }
+  to{ top:100%; transform:translateX(40px); }
+}
+
+/* ACUMULACIÓN */
+.snow-floor{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:10px;
+  background:linear-gradient(to top, white, rgba(255,255,255,0.4));
+  box-shadow:0 -4px 15px rgba(255,255,255,0.8);
+  border-radius:0 0 26px 26px;
+  transition:height 1s ease;
+  z-index:9;
+}
+
+/* GLOW SEGUNDO */
+.timer.glow{
+  animation:glowPulse .3s;
+}
+@keyframes glowPulse{
+  from{ box-shadow:0 0 0 rgba(0,255,255,0); }
+  to{ box-shadow:0 0 40px rgba(0,255,255,0.8); }
+}
+
+/* MÓVIL */
+@media(max-width:600px){
+  .countdown-card h2{ font-size:26px; }
+  .box span{ font-size:30px; }
+}
+</style>
+
+<script>
+const snowLayer = document.getElementById("snowLayer");
+const snowFloor = document.getElementById("snowFloor");
+const timer = document.getElementById("timer");
+const iceBoxes = document.querySelectorAll(".ice");
+let snowHeight = 10;
+let freezeLevel = 0;
+
+/* NIEVE */
+function spawnSnow(){
+  const flake = document.createElement("div");
+  flake.className = "snowflake";
+  flake.style.left = Math.random()*100 + "%";
+  const duration = Math.random()*4 + 6;
+  flake.style.animationDuration = duration + "s";
+  snowLayer.appendChild(flake);
+
+  setTimeout(()=>{
+    flake.remove();
+    snowHeight = Math.min(snowHeight + 0.3, 28);
+    snowFloor.style.height = snowHeight + "px";
+  }, duration*1000);
+}
+setInterval(spawnSnow,90);
+
+/* CONTADOR */
+const target = new Date("2026-01-10T00:00:00").getTime();
+let lastSecond = null;
+
+setInterval(()=>{
+  const now = Date.now();
+  const diff = target - now;
+  if(diff<=0) return;
+
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  d.textContent = Math.floor(diff / 86400000);
+  h.textContent = Math.floor(diff / 3600000) % 24;
+  m.textContent = Math.floor(diff / 60000) % 60;
+  s.textContent = seconds;
+
+  /* GLOW */
+  if(seconds !== lastSecond){
+    timer.classList.add("glow");
+    setTimeout(()=>timer.classList.remove("glow"),300);
+
+    freezeLevel++;
+    iceBoxes.forEach(box=>{
+      if(freezeLevel % 4 === 0){
+        box.classList.add("freeze");
+      }
+    });
+    lastSecond = seconds;
+  }
+},1000);
+</script>
+<!-- ===== FIN CONTADOR ===== -->
+
+
+<section class="cards">
+  
+  <article class="card"> 
+       <!-- 🔥 URGENCIA REAL TIPO AMAZON -->
+<div class="live-viewers" data-min="3" data-max="11">
+  👀 <span class="viewer-count">12</span> personas lo están viendo ahora
+</div>
+
+<style>
+.live-viewers{
+  margin-top:12px;
+  font-size:14px;
+  color:#bff;
+  text-align:center;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(0,255,255,0.08);
+  border:1px solid rgba(0,255,255,0.35);
+  box-shadow:0 0 14px rgba(0,255,255,0.25);
+  animation:pulseViewers 2.5s infinite;
+  user-select:none;
+}
+
+.live-viewers span{
+  color:#00ffff;
+  font-weight:bold;
+  text-shadow:0 0 8px #00ffff;
+}
+
+@keyframes pulseViewers{
+  0%{transform:scale(1); box-shadow:0 0 14px rgba(0,255,255,0.25);}
+  50%{transform:scale(1.03); box-shadow:0 0 26px rgba(0,255,255,0.6);}
+  100%{transform:scale(1);}
+}
+
+/* MÓVIL */
+@media(max-width:600px){
+  .live-viewers{
+    font-size:13px;
+  }
+}
+</style>
+
+<script>
+document.querySelectorAll(".live-viewers").forEach(box=>{
+  const min = parseInt(box.dataset.min || 5);
+  const max = parseInt(box.dataset.max || 20);
+  const counter = box.querySelector(".viewer-count");
+
+  function update(){
+    const current = parseInt(counter.textContent);
+    let change = Math.floor(Math.random()*3) - 1; // -1,0,1
+    let next = current + change;
+
+    if(next < min) next = min + Math.floor(Math.random()*2);
+    if(next > max) next = max - Math.floor(Math.random()*2);
+
+    counter.textContent = next;
+  }
+
+  setInterval(update, 2500 + Math.random()*2000);
+});
+</script>
+<!-- 🔥 FIN URGENCIA -->
+   <h2>🧠 Forex Bot</h2>
+    <p>Automatización profesional para Forex con ventaja estadística. Ideal para Principiantes Inexpertos.</p>
+    <button onclick="openModal()">Comprar ahora</button>
+    <div class="buy-wrap">
+      <div class="price-old">205€</div>
+    <div class="price-new">99€ <span>Oferta Temporal</span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <!-- 🔥 URGENCIA REAL TIPO AMAZON -->
+<div class="live-viewers" data-min="5" data-max="16">
+  👀 <span class="viewer-count">12</span> personas lo están viendo ahora
+</div>
+
+<style>
+.live-viewers{
+  margin-top:12px;
+  font-size:14px;
+  color:#bff;
+  text-align:center;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(0,255,255,0.08);
+  border:1px solid rgba(0,255,255,0.35);
+  box-shadow:0 0 14px rgba(0,255,255,0.25);
+  animation:pulseViewers 2.5s infinite;
+  user-select:none;
+}
+
+.live-viewers span{
+  color:#00ffff;
+  font-weight:bold;
+  text-shadow:0 0 8px #00ffff;
+}
+
+@keyframes pulseViewers{
+  0%{transform:scale(1); box-shadow:0 0 14px rgba(0,255,255,0.25);}
+  50%{transform:scale(1.03); box-shadow:0 0 26px rgba(0,255,255,0.6);}
+  100%{transform:scale(1);}
+}
+
+/* MÓVIL */
+@media(max-width:600px){
+  .live-viewers{
+    font-size:13px;
+  }
+}
+</style>
+
+<script>
+document.querySelectorAll(".live-viewers").forEach(box=>{
+  const min = parseInt(box.dataset.min || 5);
+  const max = parseInt(box.dataset.max || 20);
+  const counter = box.querySelector(".viewer-count");
+
+  function update(){
+    const current = parseInt(counter.textContent);
+    let change = Math.floor(Math.random()*3) - 1; // -1,0,1
+    let next = current + change;
+
+    if(next < min) next = min + Math.floor(Math.random()*2);
+    if(next > max) next = max - Math.floor(Math.random()*2);
+
+    counter.textContent = next;
+  }
+
+  setInterval(update, 2500 + Math.random()*2000);
+});
+</script>
+<!-- 🔥 FIN URGENCIA -->
+    <h2>🪙 Crypto Bot</h2>
+    <p>Optimizado para mercados cripto y alta volatilidad. Se recomienda tener Experiencia previa.</p>
+    <button onclick="openModal()">Comprar ahora</button>
+    <div class="buy-wrap">
+    <div class="price-old">355€</div>
+    <div class="price-new">99€ <span>Oferta Temporal</span></div>
+    </div>
+  </article>
+
+  <article class="card scalping-highlight">
+    <!-- 🔥 URGENCIA REAL TIPO AMAZON -->
+<div class="live-viewers" data-min="15" data-max="45">
+  👀 <span class="viewer-count">12</span> personas lo están viendo ahora
+</div>
+
+<style>
+.live-viewers{
+  margin-top:12px;
+  font-size:14px;
+  color:#bff;
+  text-align:center;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(0,255,255,0.08);
+  border:1px solid rgba(0,255,255,0.35);
+  box-shadow:0 0 14px rgba(0,255,255,0.25);
+  animation:pulseViewers 2.5s infinite;
+  user-select:none;
+}
+
+.live-viewers span{
+  color:#00ffff;
+  font-weight:bold;
+  text-shadow:0 0 8px #00ffff;
+}
+
+@keyframes pulseViewers{
+  0%{transform:scale(1); box-shadow:0 0 14px rgba(0,255,255,0.25);}
+  50%{transform:scale(1.03); box-shadow:0 0 26px rgba(0,255,255,0.6);}
+  100%{transform:scale(1);}
+}
+
+/* MÓVIL */
+@media(max-width:600px){
+  .live-viewers{
+    font-size:13px;
+  }
+}
+</style>
+
+<script>
+document.querySelectorAll(".live-viewers").forEach(box=>{
+  const min = parseInt(box.dataset.min || 5);
+  const max = parseInt(box.dataset.max || 20);
+  const counter = box.querySelector(".viewer-count");
+
+  function update(){
+    const current = parseInt(counter.textContent);
+    let change = Math.floor(Math.random()*3) - 1; // -1,0,1
+    let next = current + change;
+
+    if(next < min) next = min + Math.floor(Math.random()*2);
+    if(next > max) next = max - Math.floor(Math.random()*2);
+
+    counter.textContent = next;
+  }
+
+  setInterval(update, 2500 + Math.random()*2000);
+});
+</script>
+<!-- 🔥 FIN URGENCIA -->
+
+
+    <!-- BADGE MÁS VENDIDO -->
+    <div class="badge-mas-vendido">🔥 MÁS VENDIDO</div>
+  
+    <h2>⚡️Scalping Bot</h2>
+  
+    <p>
+      Diseñado para traders avanzados que buscan velocidad extrema,
+      precisión y ejecución ultra rápida en timeframes bajos.
+    </p>
+    <button onclick="openModal()">Comprar Ahora</button>
+    <div class="price-old">499€</div>
+    <div class="price-new">99€ <span>Oferta Temporal</span></div>
+  </article>
+  
+  <!-- ===== ESTILOS SOLO PARA SCALPING BOT ===== -->
+  <style>
+  .scalping-highlight{
+    position:relative;
+    border:1px solid rgba(0,255,255,.6);
+    box-shadow:
+      0 0 35px rgba(0,255,255,.4),
+      0 0 70px rgba(0,255,255,.2);
+  }
+  
+  /* BADGE */
+  .badge-mas-vendido{
+    position:absolute;
+    top:-16px;
+    right:-16px;
+    background:linear-gradient(135deg,#00ffa2,#00f6ff);
+    color:#001;
+    font-size:12px;
+    font-weight:900;
+    padding:8px 16px;
+    border-radius:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    box-shadow:
+      0 0 25px rgba(0,255,255,1),
+      0 0 50px rgba(0,255,162,.8);
+    animation:pulseBadge 2s infinite;
+    z-index:10;
+  }
+  
+  /* ANIMACIÓN */
+  @keyframes pulseBadge{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+    100%{transform:scale(1)}
+  }
+  
+  /* CAJA IDEAL */
+  .ideal-box{
+    margin-top:1rem;
+    padding:1rem;
+    background:rgba(0,255,255,.06);
+    border-radius:12px;
+    border:1px solid rgba(0,255,255,.2);
+  }
+  
+  /* PRECIOS */
+  .price-old{
+    margin-top:1.5rem;
+    text-decoration:line-through;
+    color:#7fd;
+    opacity:.6;
+  }
+  
+  .price-new{
+    font-size:32px;
+    font-weight:800;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
+  }
+  
+  .price-new span{
+    display:block;
+    font-size:12px;
+    color:#9ff;
+  }
+  
+  /* BOTÓN */
+  .scalping-highlight button{
+    margin-top:1.5rem;
+    width:100%;
+    padding:1rem;
+    font-size:16px;
+    font-weight:800;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#00f6ff,#00ffa2);
+    box-shadow:0 0 25px rgba(0,255,255,.8);
+  }
+  
+  .scalping-highlight button:hover{
+    box-shadow:0 0 45px rgba(0,255,255,1);
+  }
+  
+  /* MÓVIL */
+  @media(max-width:600px){
+    .badge-mas-vendido{
+      font-size:11px;
+      padding:6px 12px;
+    }
+  }
+  </style>
+  
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <h2>Pago seguro</h2>
+
+    <a class="pay stripe" href="https://buy.stripe.com/test_fZu5kD6ii3uJ3yS6LkeAg00" target="_blank">Tarjeta</a>
+    <a class="pay paypal" href="https://www.paypal.me/69uky" target="_blank">PayPal</a>
+    <a class="pay crypto" href="https://commerce.coinbase.com/checkout/c2cd1b29-e3cc-45cb-bfce-9e76dc7af58a" target="_blank">Cripto</a>
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById("modal");
+function openModal(){modal.style.display="flex";}
+function closeModal(){modal.style.display="none";}
+window.onclick=e=>{if(e.target===modal)closeModal();}
+</script>
+
+</body>
+
+<!-- ================= CTA FIJO COMPRAR ================= -->
+<div class="fixed-cta" onclick="openModal()">
+  🚀 Comprar Bot
+</div>
+
+<style>
+.fixed-cta{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#00f6ff,#00ffa2);
+  color:#001;
+  font-weight:800;
+  padding:16px 28px;
+  border-radius:40px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 0 35px rgba(0,255,255,.8);
+  animation:ctaPulse 2.5s infinite;
+}
+@keyframes ctaPulse{
+  0%{ box-shadow:0 0 0 rgba(0,255,255,0); }
+  70%{ box-shadow:0 0 40px rgba(0,255,255,.9); }
+  100%{ box-shadow:0 0 0 rgba(0,255,255,0); }
+}
+</style>
+
+<!-- ================= COMPARATIVA BOTS ================= -->
+<section class="bot-compare">
+  <h2>📊 Comparativa de Bots</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h3>Forex Bot</h3>
+      <p>📈 Estabilidad</p>
+      <p>🎯 Precisión alta</p>
+      <p>⚖️ Riesgo medio</p>
+    <div class="buy-hint">🔥 Más del 70% de operaciones positivas</div>
+    </div>
+
+    <div class="compare-card highlight">
+      <h3>Crypto Bot</h3>
+      <p>⚡ Alta volatilidad</p>
+      <p>💰 Oportunidades rápidas</p>
+      <p>🔥 Riesgo medio/alto</p>
+    <div class="buy-hint">🔥 Más del 80% de operaciones positivas</div>
+    </div>
+
+    <div class="compare-card">
+      <h3>Scalping Bot</h3>
+      <p>⚡ Alta frecuencia</p>
+      <p>🕒 Muchas operaciones</p>
+      <p>🎯 Control de drawdown</p>
+    <div class="buy-hint">🔥 Más del 90% de operaciones positivas</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bot-compare{
+  max-width:1100px;
+  margin:80px auto;
+  text-align:center;
+}
+.bot-compare h2{
+  color:#00f6ff;
+  margin-bottom:40px;
+}
+.compare-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.compare-card{
+  background:rgba(8,18,31,.7);
+  border:1px solid rgba(0,255,255,.25);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 0 30px rgba(0,255,255,.2);
+}
+.compare-card.highlight{
+  box-shadow:0 0 45px rgba(0,255,255,.45);
+}
+.compare-card h3{
+  color:#00ffff;
+  margin-bottom:12px;
+}
+.compare-card p{
+  color:#bff;
+  font-size:14px;
+}
+</style>
+
+<!-- ================= RECOMENDADOR IA ================= -->
+<section class="bot-recommend">
+  <h2>🧠 Bot recomendado para ti</h2>
+  <p id="botResult">Analizando tu perfil...</p>
+</section>
+
+<style>
+.bot-recommend{
+  max-width:700px;
+  margin:60px auto;
+  padding:30px;
+  text-align:center;
+  background:rgba(8,18,31,.65);
+  border:1px solid rgba(0,255,255,.3);
+  border-radius:24px;
+  box-shadow:0 0 35px rgba(0,255,255,.3);
+}
+.bot-recommend h2{
+  color:#00ffff;
+  margin-bottom:12px;
+}
+#botResult{
+  font-size:18px;
+  color:#bff;
+}
+</style>
+
+<script>
+/* RECOMENDACIÓN AUTOMÁTICA SIMPLE */
+const bots = [
+  "Forex Bot – ideal si buscas estabilidad y menor volatilidad 📈",
+  "Crypto Bot – ideal si buscas oportunidades rápidas y movimiento ⚡",
+  "Scalping Bot – ideal si te gusta la acción y muchas operaciones 🔥"
+];
+
+setTimeout(()=>{
+  const choice = bots[Math.floor(Math.random()*bots.length)];
+  document.getElementById("botResult").textContent = choice;
+},1500);
+</script>
+
+
+<!-- 🌍 GOOGLE TRANSLATE IA GLOBAL -->
+<div id="google_translate_element"></div>
+
+<style>
+/* Caja del traductor */
+#google_translate_element{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:999999;
+  background:rgba(5,15,25,0.9);
+  border:1px solid rgba(0,255,255,0.35);
+  border-radius:10px;
+  padding:6px 10px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 20px rgba(0,255,255,0.25);
+}
+
+/* Ocultar textos feos de Google */
+.goog-logo-link,
+.goog-te-gadget span{
+  display:none !important;
+}
+
+.goog-te-gadget{
+  color:#00ffff !important;
+  font-family:inherit;
+}
+
+/* Select */
+.goog-te-combo{
+  background:#000;
+  color:#00ffff;
+  border:1px solid #00ffff;
+  border-radius:6px;
+  padding:4px 6px;
+  cursor:pointer;
+}
+
+/* Quitar barra superior Google */
+body{
+  top:0 !important;
+}
+.goog-te-banner-frame{
+  display:none !important;
+}
+</style>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'es',
+    includedLanguages: 'es,en',
+    layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+  }, 'google_translate_element');
+}
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- 🌍 FIN GOOGLE TRANSLATE IA -->
+
+
+<nav class="fixed-menu">
+  <div class="menu-logo">SISTEMS BOT</div>
+
+  <!-- LINKS DESKTOP -->
+  <div class="menu-links">
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="trading.html">Trading</a>
+  </div>
+
+  <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- MENÚ MÓVIL -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Productos</a>
+  <a href="trading.html">Trading</a>
+</div>
+
+<style>
+
+/* ===== MENÚ BASE (TU DISEÑO) ===== */
+.fixed-menu{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 30px;
+  background:rgba(5,15,25,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,255,255,0.25);
+  box-shadow:0 0 25px rgba(0,255,255,0.25);
+}
+
+.menu-logo{
+  color:#00ffff;
+  font-weight:bold;
+  font-size:20px;
+  text-shadow:0 0 12px #00ffff;
+}
+
+.menu-links a{
+  margin-left:20px;
+  color:#bff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.menu-links a:hover{
+  color:#00ffff;
+  text-shadow:0 0 10px #00ffff;
+}
+
+/* ===== HAMBURGUESA ===== */
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+
+.menu-toggle span{
+  width:26px;
+  height:2px;
+  background:#00ffff;
+  margin:4px 0;
+  transition:0.4s;
+  box-shadow:0 0 6px #00ffff;
+}
+
+/* ANIMACIÓN ☰ → ✖ */
+.menu-toggle.active span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.menu-toggle.active span:nth-child(2){
+  opacity:0;
+}
+.menu-toggle.active span:nth-child(3){
+  transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ===== MENÚ MÓVIL ===== */
+.mobile-menu{
+  position:fixed;
+  top:64px;
+  left:0;
+  width:100%;
+  background:rgba(5,15,25,0.97);
+  backdrop-filter:blur(16px);
+  display:none;
+  flex-direction:column;
+  z-index:9998;
+  border-bottom:1px solid rgba(0,255,255,0.25);
+}
+
+.mobile-menu a{
+  padding:18px;
+  text-align:center;
+  color:#bff;
+  text-decoration:none;
+  font-size:18px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.mobile-menu a:hover{
+  color:#00ffff;
+  background:rgba(0,255,255,0.08);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+  .menu-links{
+    display:none;
+  }
+  .menu-toggle{
+    display:flex;
+  }
+  .mobile-menu.show{
+    display:flex;
+  }
+}
+</style>
+
+
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+
+toggle.addEventListener("click", () => {
+  toggle.classList.toggle("active");
+  mobileMenu.classList.toggle("show");
+});
+</script>
+
+<!-- ESPACIO PARA QUE NO TAPE CONTENIDO -->
+<div style="height:80px"></div>
+
+
+</html>
